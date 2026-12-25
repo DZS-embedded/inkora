@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dzs-embedded.github.io/inkora/sitemap.xml

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://dzs-embedded.github.io/inkora/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://dzs-embedded.github.io/inkora/screenshots/app-one-dark.png</image:loc>
+      <image:title>Inkora macOS Markdown 编辑器 — One Dark 主题</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dzs-embedded.github.io/inkora/screenshots/app-one-light.png</image:loc>
+      <image:title>Inkora macOS Markdown 编辑器 — One Light 主题</image:title>
+    </image:image>
+  </url>
+</urlset>

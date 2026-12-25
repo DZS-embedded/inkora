@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkora — macOS 所见即所得 Markdown 编辑器（WYSIWYG Markdown Editor）</title>
+  <meta name="description" content="Inkora 是一款面向 macOS 的所见即所得 Markdown 编辑器，基于 TipTap v3 / ProseMirror 与 Swift WKWebView，类似 Typora 的轻量替代方案，内置 28 套主题（VS Code、One Dark、Dracula、Tokyo Night、Catppuccin、Gruvbox、Solarized、Nord 等）。A WYSIWYG Markdown editor for macOS built with TipTap and Swift, a lightweight Typora alternative.">
+  <meta name="keywords" content="Inkora, Markdown editor, macOS, WYSIWYG, Typora alternative, 所见即所得, Markdown 编辑器, TipTap, ProseMirror, Swift, WKWebView, 开源">
+  <link rel="canonical" href="https://dzs-embedded.github.io/inkora/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Inkora — macOS 所见即所得 Markdown 编辑器">
+  <meta property="og:description" content="基于 TipTap v3 / ProseMirror 与 Swift WKWebView 的 macOS Markdown 编辑器，28 套主题，支持双击 .md 打开。">
+  <meta property="og:url" content="https://dzs-embedded.github.io/inkora/">
+  <meta property="og:image" content="https://dzs-embedded.github.io/inkora/screenshots/app-one-dark.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Google Search Console 验证：在下方粘贴 Google 提供的 <meta name="google-site-verification" content="..."> 标签 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <img src="icon.svg" alt="Inkora 图标：墨滴与钢笔笔尖">
+        Inkora
+      </a>
+      <nav class="nav">
+        <a href="#features">特性</a>
+        <a href="#screenshots">截图</a>
+        <a href="#themes">主题</a>
+        <a href="#build">构建</a>
+        <a class="gh" href="https://github.com/DZS-embedded/inkora">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>
+            Inkora
+            <span class="sub">macOS 所见即所得 Markdown 编辑器 · WYSIWYG Markdown Editor</span>
+          </h1>
+          <p class="lead">
+            双击 <code>.md</code> 就能像 Typora 一样直接排版和编辑。基于 TipTap v3 / ProseMirror 的富文本内核，加上一个轻量的 Swift + WKWebView 原生外壳，内置 28 套主题与开发者常用配色。
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/DZS-embedded/inkora">在 GitHub 查看源码</a>
+            <a class="btn btn-ghost" href="#build">本地构建</a>
+          </div>
+          <div class="badges">
+            <span class="badge">macOS 13+</span>
+            <span class="badge">MIT License</span>
+            <span class="badge">Swift · WKWebView</span>
+            <span class="badge">React · Vite</span>
+            <span class="badge">TipTap v3 · ProseMirror</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="icon.svg" width="1024" height="1024" alt="Inkora 应用图标：墨蓝渐变圆角方块中的墨滴与钢笔笔尖">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>特性 Features</h2>
+          <p>面向日常写作与 Markdown 文档编辑，同时兼顾程序员的审美与习惯。</p>
+        </div>
+        <div class="features">
+          <article class="card">
+            <span class="ico" aria-hidden="true">✍️</span>
+            <h3>所见即所得编辑</h3>
+            <p>标题、列表、待办、表格、引用、高亮块、图片、视频、LaTeX 数学公式（KaTeX）一应俱全，输入 <code>/</code> 唤起斜杠命令。</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🧩</span>
+            <h3>块编辑体验</h3>
+            <p>块左侧 <code>+</code> 插入、<code>⠿</code> 拖拽排序、<code>⋯</code> 转换 / 复制 / 删除；选中文字弹出气泡工具栏。</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🎨</span>
+            <h3>28 套主题</h3>
+            <p>开发者暗色 / 浅色：VS Code Dark+、One Dark、Dracula、Tokyo Night、Catppuccin、Gruvbox、GitHub、Night Owl、Monokai、Nord、Solarized 等。</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">💻</span>
+            <h3>代码块高亮</h3>
+            <p>lowlight 语法高亮 + 行号 + 折叠 + 复制，内置 VS Code、GitHub Dark、Dracula、Monokai、Solarized Light、Night Owl 等代码主题，可逐块切换。</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🧭</span>
+            <h3>写作辅助</h3>
+            <p>左侧文档大纲、8 档页面宽度、自动保存、打开 / 导出 <code>.md</code>，支持作为 macOS 上 <code>.md</code> 的默认打开程序。</p>
+          </article>
+          <article class="card">
+            <span class="ico" aria-hidden="true">🪶</span>
+            <h3>原生外壳</h3>
+            <p>Swift + WKWebView 实现，原生菜单栏切换主题 / 页面宽度 / 大纲，无 Electron 体积负担，构建仅需 Xcode 命令行工具。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>界面截图 Screenshots</h2>
+          <p>同一份文档在开发者常用配色下的外观：One Dark 与 One Light。</p>
+        </div>
+        <div class="shot-pair">
+          <figure class="shot">
+            <img src="screenshots/app-one-dark.png" width="1440" height="900" loading="lazy" alt="Inkora macOS Markdown 编辑器在 One Dark 深色主题下的界面截图">
+            <figcaption>One Dark 主题</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="screenshots/app-one-light.png" width="1440" height="900" loading="lazy" alt="Inkora macOS Markdown 编辑器在 One Light 浅色主题下的界面截图">
+            <figcaption>One Light 主题</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="themes" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>28 套主题 Themes</h2>
+          <p>在菜单栏 <code>View → Theme</code> 中一键切换，另有"跟随系统"与 5 套其他浅色 / 深色主题。</p>
+        </div>
+        <div class="theme-grid">
+          <div class="theme-chip"><span class="swatch" style="background:#1e1e1e"><i style="background:#007acc"></i></span><span><strong>VS Code Dark+</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#282c34"><i style="background:#61afef"></i></span><span><strong>One Dark</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#282a36"><i style="background:#bd93f9"></i></span><span><strong>Dracula</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#1a1b26"><i style="background:#7aa2f7"></i></span><span><strong>Tokyo Night</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#1e1e2e"><i style="background:#89b4fa"></i></span><span><strong>Catppuccin Mocha</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#282828"><i style="background:#fe8019"></i></span><span><strong>Gruvbox Dark</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#0d1117"><i style="background:#58a6ff"></i></span><span><strong>GitHub Dark</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#011627"><i style="background:#82aaff"></i></span><span><strong>Night Owl</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#272822"><i style="background:#a6e22e"></i></span><span><strong>Monokai</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#2e3440"><i style="background:#88c0d0"></i></span><span><strong>Nord</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#073642"><i style="background:#2aa198"></i></span><span><strong>Solarized Dark</strong>开发者暗色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#fafafa"><i style="background:#4078f2"></i></span><span><strong>One Light</strong>开发者浅色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#eff1f5"><i style="background:#1e66f5"></i></span><span><strong>Catppuccin Latte</strong>开发者浅色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#fbf1c7"><i style="background:#af3a03"></i></span><span><strong>Gruvbox Light</strong>开发者浅色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#fdf6e3"><i style="background:#268bd2"></i></span><span><strong>Solarized Light</strong>开发者浅色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#ffffff"><i style="background:#0969da"></i></span><span><strong>GitHub Light</strong>开发者浅色</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#ffffff"><i style="background:#3370ff"></i></span><span><strong>飞书浅色</strong>浅色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#f7f3e8"><i style="background:#3b7a57"></i></span><span><strong>护眼模式</strong>浅色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#fcf6e8"><i style="background:#c26a1a"></i></span><span><strong>奶油暖阳</strong>浅色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#fff7f9"><i style="background:#d64d77"></i></span><span><strong>樱花粉</strong>浅色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#f6fbf8"><i style="background:#0e8767"></i></span><span><strong>薄荷青</strong>浅色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#f7faff"><i style="background:#2362c8"></i></span><span><strong>天青蓝</strong>浅色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#ffffff"><i style="background:#141414"></i></span><span><strong>极简黑白</strong>浅色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#1f2023"><i style="background:#4e83fd"></i></span><span><strong>深色模式</strong>深色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#111a2c"><i style="background:#5aa0ff"></i></span><span><strong>午夜蓝</strong>深色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#211b15"><i style="background:#e6a15c"></i></span><span><strong>咖啡棕</strong>深色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#1c1630"><i style="background:#b18cff"></i></span><span><strong>极光紫</strong>深色系</span></div>
+          <div class="theme-chip"><span class="swatch" style="background:#0c1210"><i style="background:#45d483"></i></span><span><strong>终端绿</strong>深色系</span></div>
+        </div>
+        <p class="theme-note">主题定义位于 <code>app/src/themes.js</code>，每套主题只需提供 CSS 变量即可扩展。</p>
+      </div>
+    </section>
+
+    <section id="build">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>本地构建 Build from source</h2>
+          <p>环境要求：macOS 13+、Xcode Command Line Tools、Node.js 20+。</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h3>克隆仓库</h3>
+              <pre><code>git clone https://github.com/DZS-embedded/inkora.git
+cd inkora</code></pre>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>构建前端</h3>
+              <pre><code>cd app
+npm install
+npm run build</code></pre>
+            </div>
+          </div>
+          <div class="step">
+            <div>
+              <h3>构建并安装 macOS App</h3>
+              <pre><code>cd ../desktop
+./build.sh --install   # 输出 /Applications/Inkora.app
+open -a Inkora</code></pre>
+              <p>若仓库不在 <code>~/apps/inkora-demo</code>，可用环境变量 <code>INKORA_APP_DIR</code> 指向 <code>app/</code> 目录。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>常见问题 FAQ</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Inkora 和 Typora 有什么区别？</summary>
+            <p>Inkora 是开源（MIT）的 macOS 原生壳 + Web 技术编辑器内核，所见即所得地编辑 Markdown，支持双击 <code>.md</code> 打开、28 套主题与开发者常用配色；Typora 是商业闭源软件。两者定位相近，Inkora 的样式和主题可以自由修改。</p>
+          </details>
+          <details>
+            <summary>支持 Windows 或 Linux 吗？</summary>
+            <p>目前只提供 macOS 桌面外壳（Swift + WKWebView）。前端 <code>app/</code> 是标准 Web 应用，可在任意系统执行 <code>npm run build</code> 后通过浏览器访问，移植其他平台外壳是后续可能的方向。</p>
+          </details>
+          <details>
+            <summary>如何把 Inkora 设为 .md 的默认打开程序？</summary>
+            <p>右键任意 <code>.md</code> 文件 → 显示简介 → 打开方式选择 Inkora → 全部更改。</p>
+          </details>
+          <details>
+            <summary>Is Inkora open source? / 开源协议是什么？</summary>
+            <p>Yes — Inkora is released under the MIT License. The editor core in <code>packages/inkora</code> is a modified fork of the MIT-licensed <a href="https://github.com/ishubarman7/inkora">ishubarman7/inkora</a> library; see the LICENSE files for details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 DZS-embedded · MIT License</span>
+      <span><a href="https://github.com/DZS-embedded/inkora">GitHub</a> · 编辑器内核基于 <a href="https://github.com/ishubarman7/inkora">ishubarman7/inkora</a>（MIT）修改</span>
+    </div>
+  </footer>
+</body>
+</html>
