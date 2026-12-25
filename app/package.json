@@ -1,0 +1,47 @@
+{
+  "name": "inkora-playground",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-character-count": "^3.35.3",
+    "@tiptap/extension-code-block-lowlight": "^3.35.3",
+    "@tiptap/extension-color": "^3.35.3",
+    "@tiptap/extension-dropcursor": "^3.35.3",
+    "@tiptap/extension-font-family": "^3.35.3",
+    "@tiptap/extension-gapcursor": "^3.35.3",
+    "@tiptap/extension-highlight": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-link": "^3.35.3",
+    "@tiptap/extension-mention": "^3.35.3",
+    "@tiptap/extension-placeholder": "^3.35.3",
+    "@tiptap/extension-subscript": "^3.35.3",
+    "@tiptap/extension-superscript": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-task-item": "^3.35.3",
+    "@tiptap/extension-task-list": "^3.35.3",
+    "@tiptap/extension-text-align": "^3.35.3",
+    "@tiptap/extension-text-style": "^3.35.3",
+    "@tiptap/extension-underline": "^3.35.3",
+    "@tiptap/extension-youtube": "^3.35.3",
+    "@tiptap/markdown": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@tiptap/suggestion": "^3.35.3",
+    "inkora": "file:vendor/inkora-1.0.4.tgz",
+    "katex": "^0.19.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5"
+  }
+}

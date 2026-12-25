@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+desktop/build/
+
+# Runtime files
+*.log
+*.pid
+
+# Environment
+.env
+.env.local
+
+# macOS
+.DS_Store
